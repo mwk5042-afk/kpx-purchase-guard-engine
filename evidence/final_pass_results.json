@@ -1,0 +1,1426 @@
+{
+  "schema": "plan46_r2_test_results_v1",
+  "pass_label": "final_pass",
+  "executed_utc": "2026-12-31T01:03:01Z",
+  "total_duration_ms": 1874.075,
+  "measured_rollback_ms": 2.908,
+  "summary": {
+    "overall": {
+      "total": 70,
+      "passed": 70,
+      "failed": 0,
+      "blocked": 0,
+      "not_run": 0
+    },
+    "baseline_49": {
+      "total": 49,
+      "passed": 49,
+      "failed": 0,
+      "blocked": 0,
+      "not_run": 0
+    },
+    "baseline_reg_22": {
+      "total": 22,
+      "passed": 22,
+      "failed": 0,
+      "blocked": 0,
+      "not_run": 0
+    },
+    "baseline_plan46_27": {
+      "total": 27,
+      "passed": 27,
+      "failed": 0,
+      "blocked": 0,
+      "not_run": 0
+    },
+    "supplemental": {
+      "total": 21,
+      "passed": 21,
+      "failed": 0,
+      "blocked": 0,
+      "not_run": 0
+    },
+    "total_expected_fake_model_calls": 50,
+    "total_actual_fake_model_calls": 50,
+    "cloud_inference_calls": 0,
+    "live_ollama_calls": 0
+  },
+  "tests": [
+    {
+      "test_id": "REG-01",
+      "suite_group": "baseline_regression",
+      "requirement_ref": "Plan 46 R2 \u00a78 / Core Gate Test 1",
+      "provenance": "original_preserved(legacy_gate.py)",
+      "setup_and_inputs": "Empty Agent-Exchange folder, prod mode",
+      "expected_outcome": "Returns None, 0 model calls",
+      "actual_outcome": "Idle poll returned None with 0 calls",
+      "expected_model_calls": 0,
+      "actual_model_calls": 0,
+      "duration_ms": 0.185,
+      "status": "PASS",
+      "evidence": {
+        "gate_sha256": "78c5fd2fd99fcb8cd07a0d8d3a606932306b1a3a52b4b83838681945d54ad695"
+      }
+    },
+    {
+      "test_id": "REG-02",
+      "suite_group": "baseline_regression",
+      "requirement_ref": "Plan 46 R2 \u00a78 / Core Gate Test 2",
+      "provenance": "original_preserved(legacy_gate.py)",
+      "setup_and_inputs": "All DEFAULT_KNOWN_IDS + invalid filename in prod folder",
+      "expected_outcome": "Returns None, 0 replays, 0 calls",
+      "actual_outcome": "All baseline IDs and invalid filenames skipped",
+      "expected_model_calls": 0,
+      "actual_model_calls": 0,
+      "duration_ms": 1.164,
+      "status": "PASS",
+      "evidence": {
+        "baseline_ids": 10
+      }
+    },
+    {
+      "test_id": "REG-03",
+      "suite_group": "baseline_regression",
+      "requirement_ref": "Plan 46 R2 \u00a78 / Core Gate Test 3",
+      "provenance": "original_preserved(legacy_gate.py)",
+      "setup_and_inputs": "0-byte file (120s old) + fresh file (5s old)",
+      "expected_outcome": "Skipped, 0 model calls",
+      "actual_outcome": "Empty 0-byte and unsettled (<30s) files skipped",
+      "expected_model_calls": 0,
+      "actual_model_calls": 0,
+      "duration_ms": 0.507,
+      "status": "PASS",
+      "evidence": {}
+    },
+    {
+      "test_id": "REG-04",
+      "suite_group": "baseline_regression",
+      "requirement_ref": "Plan 46 R2 \u00a78 / Core Gate Test 4",
+      "provenance": "original_preserved(legacy_gate.py)",
+      "setup_and_inputs": "Wake returns self-report 'READ <key>' without independent proof",
+      "expected_outcome": "Rejected into .review, 1 wake call, 0 retries on next tick",
+      "actual_outcome": "Self-report rejected into .review; no automatic retry",
+      "expected_model_calls": 1,
+      "actual_model_calls": 1,
+      "duration_ms": 1.196,
+      "status": "PASS",
+      "evidence": {
+        "review_file": true
+      }
+    },
+    {
+      "test_id": "REG-05",
+      "suite_group": "baseline_regression",
+      "requirement_ref": "Plan 46 R2 \u00a78 / Core Gate Test 5",
+      "provenance": "original_preserved(legacy_gate.py)",
+      "setup_and_inputs": "Wake returns matching FIRST_LINE but wrong MARKER",
+      "expected_outcome": "Rejected with marker mismatch into .review",
+      "actual_outcome": "Wrong withheld marker rejected into .review",
+      "expected_model_calls": 1,
+      "actual_model_calls": 1,
+      "duration_ms": 0.765,
+      "status": "PASS",
+      "evidence": {
+        "review_file": true
+      }
+    },
+    {
+      "test_id": "REG-06",
+      "suite_group": "baseline_regression",
+      "requirement_ref": "Plan 46 R2 \u00a78 / Core Gate Test 6",
+      "provenance": "original_preserved(legacy_gate.py)",
+      "setup_and_inputs": "Valid JSON proof + marker followed by second poll",
+      "expected_outcome": "Accepted once with receipt, 0 repeat on second poll",
+      "actual_outcome": "Valid proof accepted, receipt written, 0 repeat on next tick",
+      "expected_model_calls": 1,
+      "actual_model_calls": 1,
+      "duration_ms": 1.359,
+      "status": "PASS",
+      "evidence": {
+        "marker": "SPRUCE-4419"
+      }
+    },
+    {
+      "test_id": "REG-07",
+      "suite_group": "baseline_regression",
+      "requirement_ref": "Plan 46 R2 \u00a78 / Core Gate Test 7",
+      "provenance": "original_preserved(legacy_gate.py)",
+      "setup_and_inputs": "Trial mode polling folder with prod files + 1 GateTrial-* file",
+      "expected_outcome": "Prod ignored, GateTrial processed once",
+      "actual_outcome": "Trial mode ignored prod files and processed GateTrial-* once",
+      "expected_model_calls": 1,
+      "actual_model_calls": 1,
+      "duration_ms": 0.879,
+      "status": "PASS",
+      "evidence": {
+        "marker": "OAK-8821"
+      }
+    },
+    {
+      "test_id": "REG-08",
+      "suite_group": "baseline_regression",
+      "requirement_ref": "Plan 46 R2 \u00a78 / Core Gate Test 8",
+      "provenance": "original_preserved(legacy_gate.py)",
+      "setup_and_inputs": "Same key as .md and .md.gdoc in trial folder",
+      "expected_outcome": "Raises Duplicate ID RuntimeError, 0 calls",
+      "actual_outcome": "Duplicate ID collision (.md + .md.gdoc) trapped with 0 calls",
+      "expected_model_calls": 0,
+      "actual_model_calls": 0,
+      "duration_ms": 0.258,
+      "status": "PASS",
+      "evidence": {}
+    },
+    {
+      "test_id": "REG-09",
+      "suite_group": "baseline_regression",
+      "requirement_ref": "Plan 46 R2 \u00a78 / Core Gate Test 9",
+      "provenance": "original_preserved(legacy_gate.py)",
+      "setup_and_inputs": "J001 rev 2 local-Qwen-only shift dispatch + second poll",
+      "expected_outcome": "1 local fake call, 0 cloud calls, ACK+Result written, 0 repeats",
+      "actual_outcome": "Local-Qwen shift job succeeded with 0 cloud calls and 0 repeats",
+      "expected_model_calls": 1,
+      "actual_model_calls": 1,
+      "duration_ms": 1.655,
+      "status": "PASS",
+      "evidence": {
+        "cloud_calls": 0
+      }
+    },
+    {
+      "test_id": "REG-10",
+      "suite_group": "baseline_regression",
+      "requirement_ref": "Plan 46 R2 \u00a78 / Core Gate Test 10",
+      "provenance": "original_preserved(legacy_gate.py)",
+      "setup_and_inputs": "J001 rev 9 with expired deadline 2020-01-01T00:00:00Z",
+      "expected_outcome": "Fail-closed deadline_expired, 0 model calls, no ACK/Result",
+      "actual_outcome": "Expired local-Qwen job failed closed with 0 calls and no ACK",
+      "expected_model_calls": 0,
+      "actual_model_calls": 0,
+      "duration_ms": 0.85,
+      "status": "PASS",
+      "evidence": {
+        "cloud_calls": 0
+      }
+    },
+    {
+      "test_id": "REG-11",
+      "suite_group": "baseline_regression",
+      "requirement_ref": "Plan 46 R2 \u00a78 / Core Gate Test 11",
+      "provenance": "original_preserved(legacy_gate.py)",
+      "setup_and_inputs": "Superseded J005 + active approved J005 in Exchange-Analysis",
+      "expected_outcome": "Superseded skipped, active J005 executed once, 0 cloud calls",
+      "actual_outcome": "Superseded J005 skipped, active J005 executed once, 0 cloud calls",
+      "expected_model_calls": 1,
+      "actual_model_calls": 1,
+      "duration_ms": 0.835,
+      "status": "PASS",
+      "evidence": {
+        "executed": [
+          [
+            "J005",
+            "20261230-1700-01"
+          ]
+        ]
+      }
+    },
+    {
+      "test_id": "REG-12",
+      "suite_group": "baseline_regression",
+      "requirement_ref": "Plan 46 R2 \u00a78 / Core Gate Test 12",
+      "provenance": "original_preserved(legacy_gate.py)",
+      "setup_and_inputs": "Expired approved J006 in Exchange-Analysis + subsequent idle poll",
+      "expected_outcome": "Rejected before claim, 0 claims, 0 calls, next poll idle",
+      "actual_outcome": "Expired approved J006 rejected before claim; subsequent tick idle",
+      "expected_model_calls": 0,
+      "actual_model_calls": 0,
+      "duration_ms": 0.493,
+      "status": "PASS",
+      "evidence": {
+        "cloud_calls": 0
+      }
+    },
+    {
+      "test_id": "REG-13",
+      "suite_group": "baseline_regression",
+      "requirement_ref": "Plan 46 R2 \u00a78 / Standing RFQ Case 1",
+      "provenance": "original_preserved(test_standing_rfq_suite.py; worker_sha=cd1148c78a0c prod upgrade of 5a55487a)",
+      "setup_and_inputs": "Empty exchange with standing_categories enabled",
+      "expected_outcome": "None, 0 cloud and 0 local calls",
+      "actual_outcome": "Idle standing RFQ poll returned None, 0 calls",
+      "expected_model_calls": 0,
+      "actual_model_calls": 0,
+      "duration_ms": 0.391,
+      "status": "PASS",
+      "evidence": {
+        "cloud_calls": 0
+      }
+    },
+    {
+      "test_id": "REG-14",
+      "suite_group": "baseline_regression",
+      "requirement_ref": "Plan 46 R2 \u00a78 / Standing RFQ Case 2",
+      "provenance": "original_preserved(test_standing_rfq_suite.py; worker_sha=cd1148c78a0c prod upgrade of 5a55487a)",
+      "setup_and_inputs": "Unseen valid J090 RFQ (no per-job manifest entry) + second poll",
+      "expected_outcome": "COMPLETED once, winner B, 0 cloud calls, 0 replay",
+      "actual_outcome": "Unseen J090 completed via standing route; winner B; 0 replay",
+      "expected_model_calls": 1,
+      "actual_model_calls": 1,
+      "duration_ms": 2.096,
+      "status": "PASS",
+      "evidence": {
+        "winner": "B"
+      }
+    },
+    {
+      "test_id": "REG-15",
+      "suite_group": "baseline_regression",
+      "requirement_ref": "Plan 46 R2 \u00a78 / Standing RFQ Case 3",
+      "provenance": "original_preserved(test_standing_rfq_suite.py; worker_sha=cd1148c78a0c prod upgrade of 5a55487a)",
+      "setup_and_inputs": "Second dispatch for already-completed J090 under new key",
+      "expected_outcome": "REJECTED duplicate_job_or_output before claim, 0 calls",
+      "actual_outcome": "Duplicate J090 under second key rejected before claim",
+      "expected_model_calls": 0,
+      "actual_model_calls": 0,
+      "duration_ms": 0.587,
+      "status": "PASS",
+      "evidence": {
+        "proof": "rejected(duplicate_job_or_output)"
+      }
+    },
+    {
+      "test_id": "REG-16",
+      "suite_group": "baseline_regression",
+      "requirement_ref": "Plan 46 R2 \u00a78 / Standing RFQ Case 4",
+      "provenance": "original_preserved(test_standing_rfq_suite.py; worker_sha=cd1148c78a0c prod upgrade of 5a55487a)",
+      "setup_and_inputs": "Fake model returns wrong winner A vs deterministic B",
+      "expected_outcome": "BLOCKED_DISCREPANCY, analysis=None, rawModel preserved, 0 replay",
+      "actual_outcome": "Wrong model winner blocked (analysis=None, rawModel preserved), 0 replay",
+      "expected_model_calls": 1,
+      "actual_model_calls": 1,
+      "duration_ms": 1.869,
+      "status": "PASS",
+      "evidence": {
+        "review": "BLOCKED - discrepancy"
+      }
+    },
+    {
+      "test_id": "REG-17",
+      "suite_group": "baseline_regression",
+      "requirement_ref": "Plan 46 R2 \u00a78 / Standing RFQ Case 5",
+      "provenance": "original_preserved(test_standing_rfq_suite.py; worker_sha=cd1148c78a0c prod upgrade of 5a55487a)",
+      "setup_and_inputs": "Fake model returns prose dict instead of {winner, cheapest}",
+      "expected_outcome": "BLOCKED_DISCREPANCY, analysis=None",
+      "actual_outcome": "Conflicting prose/wrong schema from model blocked",
+      "expected_model_calls": 1,
+      "actual_model_calls": 1,
+      "duration_ms": 1.823,
+      "status": "PASS",
+      "evidence": {
+        "review": "BLOCKED - discrepancy"
+      }
+    },
+    {
+      "test_id": "REG-18",
+      "suite_group": "baseline_regression",
+      "requirement_ref": "Plan 46 R2 \u00a78 / Standing RFQ Case 6",
+      "provenance": "original_preserved(test_standing_rfq_suite.py; worker_sha=cd1148c78a0c prod upgrade of 5a55487a)",
+      "setup_and_inputs": "J093 tie ($550 vs $550) in eligible quotes",
+      "expected_outcome": "REJECTED deterministic_validation_failed, 0 claims, 0 calls",
+      "actual_outcome": "Tied lowest landed cost rejected before claim, 0 calls",
+      "expected_model_calls": 0,
+      "actual_model_calls": 0,
+      "duration_ms": 0.899,
+      "status": "PASS",
+      "evidence": {
+        "proof": "rejected(deterministic_validation_failed)"
+      }
+    },
+    {
+      "test_id": "REG-19",
+      "suite_group": "baseline_regression",
+      "requirement_ref": "Plan 46 R2 \u00a78 / Standing RFQ Case 7",
+      "provenance": "original_preserved(test_standing_rfq_suite.py; worker_sha=cd1148c78a0c prod upgrade of 5a55487a)",
+      "setup_and_inputs": "J094 with expired deadline 2020-01-01T00:00:00Z",
+      "expected_outcome": "REJECTED deadline_expired_before_claim, 0 calls",
+      "actual_outcome": "Expired deadline rejected before claim, 0 calls",
+      "expected_model_calls": 0,
+      "actual_model_calls": 0,
+      "duration_ms": 1.203,
+      "status": "PASS",
+      "evidence": {
+        "proof": "rejected(deadline_expired_before_claim)"
+      }
+    },
+    {
+      "test_id": "REG-20",
+      "suite_group": "baseline_regression",
+      "requirement_ref": "Plan 46 R2 \u00a78 / Standing RFQ Case 8",
+      "provenance": "original_preserved(test_standing_rfq_suite.py; worker_sha=cd1148c78a0c prod upgrade of 5a55487a)",
+      "setup_and_inputs": "J095 malformed price '3.9' + unsupported evidence string",
+      "expected_outcome": "REJECTED deterministic_validation_failed, 0 calls",
+      "actual_outcome": "Malformed price and unsupported evidence rejected before claim",
+      "expected_model_calls": 0,
+      "actual_model_calls": 0,
+      "duration_ms": 0.94,
+      "status": "PASS",
+      "evidence": {
+        "proof": "rejected(deterministic_validation_failed)"
+      }
+    },
+    {
+      "test_id": "REG-21",
+      "suite_group": "baseline_regression",
+      "requirement_ref": "Plan 46 R2 \u00a78 / Standing RFQ Case 9",
+      "provenance": "original_preserved(test_standing_rfq_suite.py; worker_sha=cd1148c78a0c prod upgrade of 5a55487a)",
+      "setup_and_inputs": "J096 real-world PO without synthetic/fictional markers",
+      "expected_outcome": "REJECTED non_synthetic_purchase_rejected, 0 calls",
+      "actual_outcome": "Non-synthetic real PO rejected before claim, 0 calls",
+      "expected_model_calls": 0,
+      "actual_model_calls": 0,
+      "duration_ms": 0.905,
+      "status": "PASS",
+      "evidence": {
+        "proof": "rejected(non_synthetic_purchase_rejected)"
+      }
+    },
+    {
+      "test_id": "REG-22",
+      "suite_group": "baseline_regression",
+      "requirement_ref": "Plan 46 R2 \u00a78 / Standing RFQ Case 10",
+      "provenance": "original_preserved(test_standing_rfq_suite.py; worker_sha=cd1148c78a0c prod upgrade of 5a55487a)",
+      "setup_and_inputs": "Post-run idle tick after all standing RFQ cases",
+      "expected_outcome": "Returns None, 0 local calls, 0 cloud calls",
+      "actual_outcome": "Post-run idle poll returned None with 0 local and 0 cloud calls",
+      "expected_model_calls": 0,
+      "actual_model_calls": 0,
+      "duration_ms": 0.46,
+      "status": "PASS",
+      "evidence": {
+        "cloud_calls": 0
+      }
+    },
+    {
+      "test_id": "OWN-01",
+      "suite_group": "baseline_plan46_r2",
+      "requirement_ref": "QC1-01 / Plan 46 R2 \u00a78 OWN-01",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "Two concurrent watcher threads race on valid J101-r1",
+      "expected_outcome": "flock/BEGIN IMMEDIATE ensures exactly 1 claim & 1 model call",
+      "actual_outcome": "Concurrent lock prevented double claim; w2=LOCKED_CONTENTION; 1 call total",
+      "expected_model_calls": 1,
+      "actual_model_calls": 1,
+      "duration_ms": 91.706,
+      "status": "PASS",
+      "evidence": {
+        "w1": "ACTIVE",
+        "w2": "LOCKED_CONTENTION"
+      }
+    },
+    {
+      "test_id": "OWN-02",
+      "suite_group": "baseline_plan46_r2",
+      "requirement_ref": "QC1-01 / Plan 46 R2 \u00a78 OWN-02",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "Identical duplicate of completed J102 placed ahead of valid J103",
+      "expected_outcome": "Duplicate skipped; J103 executes cleanly (1 call for J103)",
+      "actual_outcome": "Identical duplicate skipped without starving J103",
+      "expected_model_calls": 1,
+      "actual_model_calls": 1,
+      "duration_ms": 49.281,
+      "status": "PASS",
+      "evidence": {
+        "total_calls": 2,
+        "scan": {
+          "discovered": 1,
+          "validated": 1,
+          "skipped_identical": 1,
+          "conflicts": 0,
+          "rejected": 0,
+          "expired": 0
+        }
+      }
+    },
+    {
+      "test_id": "OWN-03",
+      "suite_group": "baseline_plan46_r2",
+      "requirement_ref": "QC1-01 / Plan 46 R2 \u00a78 OWN-03",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "Conflicting duplicate J104 files placed ahead of valid J105",
+      "expected_outcome": "J104 held HELD_CONFLICT + Conflict.json (0 calls); J105 runs (1 call)",
+      "actual_outcome": "Conflicting J104 held with 0 calls; valid J105 executed (1 call)",
+      "expected_model_calls": 1,
+      "actual_model_calls": 1,
+      "duration_ms": 32.004,
+      "status": "PASS",
+      "evidence": {
+        "j104_calls": 0,
+        "j105_calls": 1
+      }
+    },
+    {
+      "test_id": "OWN-04",
+      "suite_group": "baseline_plan46_r2",
+      "requirement_ref": "QC1-01 / QC1-05 / Plan 46 R2 \u00a78 OWN-04",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "Dispatches with duplicate JSON keys, null revision, missing job_id",
+      "expected_outcome": "All 3 rejected, 0 model calls, 0 legacy fallback",
+      "actual_outcome": "All 3 invalid dispatches rejected; 0 calls; 0 legacy fallback",
+      "expected_model_calls": 0,
+      "actual_model_calls": 0,
+      "duration_ms": 25.299,
+      "status": "PASS",
+      "evidence": {
+        "rejected": 3,
+        "legacy_fallback_calls": 0
+      }
+    },
+    {
+      "test_id": "REC-01",
+      "suite_group": "baseline_plan46_r2",
+      "requirement_ref": "QC1-02 / Plan 46 R2 \u00a78 REC-01",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "Simulated crash after CLAIMED, before model invocation",
+      "expected_outcome": "Restart marks HELD_AMBIGUOUS, emits Held.json, 0 model calls",
+      "actual_outcome": "Crash at CLAIMED recovered to HELD_AMBIGUOUS; 0 retries; Held.json published",
+      "expected_model_calls": 0,
+      "actual_model_calls": 0,
+      "duration_ms": 30.034,
+      "status": "PASS",
+      "evidence": {
+        "state": "HELD_AMBIGUOUS",
+        "reason_code": "AMBIGUOUS_CRASH_RECOVERY"
+      }
+    },
+    {
+      "test_id": "REC-02",
+      "suite_group": "baseline_plan46_r2",
+      "requirement_ref": "QC1-02 / Plan 46 R2 \u00a78 REC-02",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "Simulated kill-9 during model execution before DB commit",
+      "expected_outcome": "HELD_AMBIGUOUS on restart, budget consumed, 1 total call (0 retry)",
+      "actual_outcome": "Crash during EXECUTING marked HELD_AMBIGUOUS, budget retained, 0 retry",
+      "expected_model_calls": 1,
+      "actual_model_calls": 1,
+      "duration_ms": 31.464,
+      "status": "PASS",
+      "evidence": {
+        "state": "HELD_AMBIGUOUS",
+        "budget": {
+          "calls_reserved": 1,
+          "calls_ambiguous": 1
+        }
+      }
+    },
+    {
+      "test_id": "REC-03",
+      "suite_group": "baseline_plan46_r2",
+      "requirement_ref": "QC1-02 / Plan 46 R2 \u00a78 REC-03",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "Crash after DB commit (EXECUTED_PENDING_PUB), before Drive write",
+      "expected_outcome": "Outbox replays Result.json -> COMPLETED; 1 total call (0 repeat)",
+      "actual_outcome": "Outbox replayed Result.json on restart with 0 repeat inference",
+      "expected_model_calls": 1,
+      "actual_model_calls": 1,
+      "duration_ms": 34.301,
+      "status": "PASS",
+      "evidence": {
+        "accepted": true,
+        "status": "COORDINATOR_ACCEPTED",
+        "drive_id": "drv_f222be369043aca9",
+        "sha256": "945db84128b58835f6149b57921965a75cca9529d216ff4aa50565564d044460",
+        "remote_created_utc": "2026-12-31T01:00:05.000Z"
+      }
+    },
+    {
+      "test_id": "REC-04",
+      "suite_group": "baseline_plan46_r2",
+      "requirement_ref": "QC1-02 / Plan 46 R2 \u00a78 REC-04",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "Outbox replay when destination file already exists with identical SHA-256",
+      "expected_outcome": "Reconciles cleanly to REMOTE_CONFIRMED without overwrite; 0 repeat inference (1 total)",
+      "actual_outcome": "Matching existing destination reconciled to REMOTE_CONFIRMED without clobbering or repeating inference",
+      "expected_model_calls": 1,
+      "actual_model_calls": 1,
+      "duration_ms": 32.743,
+      "status": "PASS",
+      "evidence": {
+        "outbox_status": "REMOTE_CONFIRMED",
+        "writes_before": 2
+      }
+    },
+    {
+      "test_id": "REC-05",
+      "suite_group": "baseline_plan46_r2",
+      "requirement_ref": "QC1-02 / Plan 46 R2 \u00a78 REC-05",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "Outbox replay when destination file already exists with different SHA-256",
+      "expected_outcome": "CONFLICT_HELD, never clobbers destination, 0 repeat inference (1 total)",
+      "actual_outcome": "Conflicting destination held CONFLICT_HELD; original file untouched; 0 repeat inference",
+      "expected_model_calls": 1,
+      "actual_model_calls": 1,
+      "duration_ms": 32.296,
+      "status": "PASS",
+      "evidence": {
+        "outbox_status": "CONFLICT_HELD",
+        "wo_state": "HELD_CONFLICT"
+      }
+    },
+    {
+      "test_id": "DB-01",
+      "suite_group": "baseline_plan46_r2",
+      "requirement_ref": "QC2-A / Plan 46 R2 \u00a78 DB-01",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "queue.db deleted while db_initialized.json exists + historical J008 in Pending",
+      "expected_outcome": "HALTED_DB_INTEGRITY (DB_MISSING), Mac-Recovery-Exception emitted, 0 calls",
+      "actual_outcome": "Deleted queue.db triggered HALTED_DB_INTEGRITY (DB_MISSING); no empty DB recreated; 0 calls",
+      "expected_model_calls": 0,
+      "actual_model_calls": 0,
+      "duration_ms": 16.979,
+      "status": "PASS",
+      "evidence": {
+        "run_id": "t1",
+        "status": "HALTED_DB_INTEGRITY",
+        "reason_code": "DB_MISSING",
+        "model_calls": 0
+      }
+    },
+    {
+      "test_id": "DB-02",
+      "suite_group": "baseline_plan46_r2",
+      "requirement_ref": "QC2-A / Plan 46 R2 \u00a78 DB-02",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "Random corrupted bytes written into queue.db",
+      "expected_outcome": "HALTED_DB_INTEGRITY (DB_CORRUPT), 0 claims, 0 calls",
+      "actual_outcome": "Corrupted queue.db caught by PRAGMA check -> HALTED_DB_INTEGRITY",
+      "expected_model_calls": 0,
+      "actual_model_calls": 0,
+      "duration_ms": 13.27,
+      "status": "PASS",
+      "evidence": {
+        "run_id": "t1",
+        "status": "HALTED_DB_INTEGRITY",
+        "reason_code": "DB_CORRUPT",
+        "model_calls": 0
+      }
+    },
+    {
+      "test_id": "DB-03",
+      "suite_group": "baseline_plan46_r2",
+      "requirement_ref": "QC2-A / Plan 46 R2 \u00a78 DB-03",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "queue.db lags events.jsonl AND separate DB missing J001-J009 historical seed",
+      "expected_outcome": "DB_RECONCILIATION_MISMATCH and HISTORICAL_SEED_MISSING halt with 0 calls",
+      "actual_outcome": "Stale DB behind journal and missing historical seed both halted fail-closed",
+      "expected_model_calls": 0,
+      "actual_model_calls": 0,
+      "duration_ms": 31.987,
+      "status": "PASS",
+      "evidence": {
+        "stale": "DB_RECONCILIATION_MISMATCH",
+        "missing_seed": "HISTORICAL_SEED_MISSING"
+      }
+    },
+    {
+      "test_id": "DB-04",
+      "suite_group": "baseline_plan46_r2",
+      "requirement_ref": "QC2-A / Plan 46 R2 \u00a78 DB-04",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "Complete J120, delete queue.db, run restore_database, resume watcher",
+      "expected_outcome": "Restores verified state cleanly; 0 replays on subsequent tick (1 total call)",
+      "actual_outcome": "Restore succeeded (RESTORED_CLEAN) and resumed with 0 replays",
+      "expected_model_calls": 1,
+      "actual_model_calls": 1,
+      "duration_ms": 39.946,
+      "status": "PASS",
+      "evidence": {
+        "status": "RESTORED_CLEAN",
+        "backup_used": "queue-20261231T010005000Z-wo-pub.sqlite",
+        "backup_sha256": "3f995e767a16bf18fb10a0010fd3ed81a67e4ef56ca0a43948a916c678ed8fe8",
+        "journal_missing": false,
+        "reconciled_from_journal": 0,
+        "reconciled_from_drive": 0,
+        "held_uncertain": 0
+      }
+    },
+    {
+      "test_id": "DL-01",
+      "suite_group": "baseline_plan46_r2",
+      "requirement_ref": "QC2-B / Plan 46 R2 \u00a78 DL-01",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "Dispatch already past deadline_utc at discovery (Gate 1)",
+      "expected_outcome": "EXPIRED + Expired.json, 0 model calls",
+      "actual_outcome": "Expired dispatch rejected at Gate 1 with Expired.json and 0 calls",
+      "expected_model_calls": 0,
+      "actual_model_calls": 0,
+      "duration_ms": 22.0,
+      "status": "PASS",
+      "evidence": {}
+    },
+    {
+      "test_id": "DL-02",
+      "suite_group": "baseline_plan46_r2",
+      "requirement_ref": "QC2-B / Plan 46 R2 \u00a78 DL-02",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "Simulated 120s Mac sleep during inference pushing completion past deadline (Gate 2)",
+      "expected_outcome": "EXPIRED_LATE_RESULT + LateAudit.json (accepted=false), no Result.json, 1 call (0 retry)",
+      "actual_outcome": "Sleep overrun caught at Gate 2; LateAudit (accepted=false) published; 0 Result; 0 retry",
+      "expected_model_calls": 1,
+      "actual_model_calls": 1,
+      "duration_ms": 29.919,
+      "status": "PASS",
+      "evidence": {
+        "action": "EXPIRED_LATE_RESULT",
+        "work_key": "J122-r1-01",
+        "sleep_detected": true,
+        "clock_anomaly": true
+      }
+    },
+    {
+      "test_id": "DL-03",
+      "suite_group": "baseline_plan46_r2",
+      "requirement_ref": "QC2-B / Plan 46 R2 \u00a78 DL-03",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "Outbox item pending during outage expires before publication (Gate 3)",
+      "expected_outcome": "Downgraded to LateAudit.json (accepted=false), no Result.json, 1 total call (0 repeat)",
+      "actual_outcome": "Pending outbox downgraded to LateAudit.json at Gate 3; 0 Result; 0 repeat inference",
+      "expected_model_calls": 1,
+      "actual_model_calls": 1,
+      "duration_ms": 34.768,
+      "status": "PASS",
+      "evidence": {
+        "late_file": "J123-r1-01-LateAudit.json"
+      }
+    },
+    {
+      "test_id": "IDLE-01",
+      "suite_group": "baseline_plan46_r2",
+      "requirement_ref": "QC1-03 / Plan 46 R2 \u00a78 IDLE-01",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "Two consecutive valid jobs followed by two idle ticks",
+      "expected_outcome": "Per-job Results immediate; Idle #1 emits 1 LocalIdleProof covering both; Idle #2 writes 0 files, 0 calls",
+      "actual_outcome": "Idle #1 emitted 1 LocalIdleProof covering both jobs; Idle #2 did 0 writes & 0 calls",
+      "expected_model_calls": 2,
+      "actual_model_calls": 2,
+      "duration_ms": 52.101,
+      "status": "PASS",
+      "evidence": {
+        "proof": "LocalIdleProof-idle-53c4e766a295-20261231T010010000Z.json",
+        "idle2_writes": 0
+      }
+    },
+    {
+      "test_id": "IDLE-02",
+      "suite_group": "baseline_plan46_r2",
+      "requirement_ref": "QC1-03 / Plan 46 R2 \u00a78 IDLE-02",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "Blocked, Rejected, Expired, and Held jobs followed by 2 idle ticks",
+      "expected_outcome": "All 4 non-COMPLETED terminal states covered in LocalIdleProof; Idle #2 0 writes/0 calls",
+      "actual_outcome": "LocalIdleProof captured BLOCKED, REJECTED, EXPIRED, HELD_AMBIGUOUS; Idle #2 0 writes",
+      "expected_model_calls": 2,
+      "actual_model_calls": 2,
+      "duration_ms": 56.665,
+      "status": "PASS",
+      "evidence": {
+        "J133-r1-01": "BLOCKED",
+        "J134-r1-01": "REJECTED",
+        "J135-r1-01": "EXPIRED",
+        "J136-r1-01": "HELD_AMBIGUOUS"
+      }
+    },
+    {
+      "test_id": "IDLE-03",
+      "suite_group": "baseline_plan46_r2",
+      "requirement_ref": "QC2-C / Plan 46 R2 \u00a78 IDLE-03",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "Local mount empty while remote Drive holds unsynced file > 5m",
+      "expected_outcome": "Mac reports LOCAL_MOUNT_ONLY_REMOTE_UNVERIFIED; Coordinator detects UNSYNCED_REMOTE_WORK; 0 calls",
+      "actual_outcome": "Mac honestly reported local-only; Coordinator classified UNSYNCED_REMOTE_WORK; 0 calls",
+      "expected_model_calls": 0,
+      "actual_model_calls": 0,
+      "duration_ms": 18.356,
+      "status": "PASS",
+      "evidence": {
+        "classification": "UNSYNCED_REMOTE_WORK",
+        "observed_utc": "2026-12-31T01:06:00.000Z",
+        "pages_fetched": {
+          "pending": 1,
+          "outputs": 1,
+          "status": 1
+        },
+        "snapshot_age_sec": 0.0,
+        "snapshot_stale": false,
+        "uncompleted_pending": [
+          {
+            "work_key": "J137-r1-01",
+            "filename": "J137-r1-01-Dispatch.json",
+            "pending_age_sec": 360.0,
+            "has_ack": false
+          }
+        ],
+        "overdue_pending": [
+          {
+            "work_key": "J137-r1-01",
+            "filename": "J137-r1-01-Dispatch.json",
+            "pending_age_sec": 360.0,
+            "has_ack": false
+          }
+        ],
+        "ack_without_completion": [],
+        "findings": []
+      }
+    },
+    {
+      "test_id": "REV-01",
+      "suite_group": "baseline_plan46_r2",
+      "requirement_ref": "QC1-04 / Plan 46 R2 \u00a78 REV-01",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "Chat r0 OPEN -> Mac r1 -> Chat r1 REBUT -> Mac r2 (cap=2) -> Chat r2 AGREED",
+      "expected_outcome": "Same-round sender key works, r2 accepted at cap, is_gemini_review=false, AGREED closes loop (2 calls)",
+      "actual_outcome": "Full 2-round review lifecycle (r0->r1->REBUT->r2->AGREED) verified with Ed25519 & exact identity",
+      "expected_model_calls": 2,
+      "actual_model_calls": 2,
+      "duration_ms": 57.227,
+      "status": "PASS",
+      "evidence": {
+        "r1_sha": "685804490272",
+        "r2_sha": "0e4eb0bbf926"
+      }
+    },
+    {
+      "test_id": "REV-02",
+      "suite_group": "baseline_plan46_r2",
+      "requirement_ref": "QC1-04 / Plan 46 R2 \u00a78 REV-02",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "Coordinator sends r2 REBUT after 2 reviewer rounds already completed",
+      "expected_outcome": "Rejected ROUND_CAP_EXCEEDED, 0 additional model calls",
+      "actual_outcome": "r2 REBUT past cap=2 rejected with ROUND_CAP_EXCEEDED and 0 calls",
+      "expected_model_calls": 0,
+      "actual_model_calls": 0,
+      "duration_ms": 62.462,
+      "status": "PASS",
+      "evidence": {
+        "action": "REVIEW_REJECTED",
+        "thread_id": "20261231-0205-02",
+        "round": 2,
+        "reason": "ROUND_CAP_EXCEEDED"
+      }
+    },
+    {
+      "test_id": "REV-03",
+      "suite_group": "baseline_plan46_r2",
+      "requirement_ref": "QC1-04 / QC1-05 / Plan 46 R2 \u00a78 REV-03",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "Altered parent_sha256 AND wrong-key signed opening",
+      "expected_outcome": "Rejected PARENT_HASH_MISMATCH & UNTRUSTED_ISSUER; 0 calls; 0 legacy fallback",
+      "actual_outcome": "Altered parent_sha256 and wrong-key sender rejected with 0 calls and 0 legacy fallback",
+      "expected_model_calls": 0,
+      "actual_model_calls": 0,
+      "duration_ms": 57.326,
+      "status": "PASS",
+      "evidence": {
+        "parent_check": "PARENT_HASH_MISMATCH",
+        "sig_check": "UNTRUSTED_ISSUER:SIGNATURE_INVALID"
+      }
+    },
+    {
+      "test_id": "REV-04",
+      "suite_group": "baseline_plan46_r2",
+      "requirement_ref": "QC1-05 / Plan 46 R2 \u00a78 REV-04",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "Forged opening JSON requesting cloud_review_opt_in without grant",
+      "expected_outcome": "Rejected UNTRUSTED_ISSUER_CLOUD_DISABLED, 0 calls, 0 cloud calls, 0 legacy fallback",
+      "actual_outcome": "Forged cloud_review_opt_in rejected before execution; 0 cloud & 0 legacy calls",
+      "expected_model_calls": 0,
+      "actual_model_calls": 0,
+      "duration_ms": 17.945,
+      "status": "PASS",
+      "evidence": {
+        "action": "REVIEW_REJECTED",
+        "thread_id": "20261231-0215-05",
+        "round": 0,
+        "reason": "UNTRUSTED_ISSUER_CLOUD_DISABLED"
+      }
+    },
+    {
+      "test_id": "COST-01",
+      "suite_group": "baseline_plan46_r2",
+      "requirement_ref": "QC1-05 / Plan 46 R2 \u00a78 COST-01",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "Daily call cap=1 / token cap=2500 with two valid work orders",
+      "expected_outcome": "Order 1 runs; Order 2 rejected pre-call with 0 calls",
+      "actual_outcome": "Second order rejected pre-call (DAILY_CALL_CAP_EXCEEDED); 0 excess calls",
+      "expected_model_calls": 0,
+      "actual_model_calls": 0,
+      "duration_ms": 35.405,
+      "status": "PASS",
+      "evidence": {
+        "action": "REJECTED",
+        "work_key": "J142-r1-01",
+        "reason": "DAILY_CALL_CAP_EXCEEDED"
+      }
+    },
+    {
+      "test_id": "COST-02",
+      "suite_group": "baseline_plan46_r2",
+      "requirement_ref": "QC1-05 / Plan 46 R2 \u00a78 COST-02",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "Simulated Ollama unreachable while valid local job pending",
+      "expected_outcome": "Marks DEGRADED, holds job, 0 cloud calls, 0 fallback",
+      "actual_outcome": "Ollama offline marked CONFIRMED_DEGRADED, held job, 0 cloud fallback",
+      "expected_model_calls": 0,
+      "actual_model_calls": 0,
+      "duration_ms": 13.84,
+      "status": "PASS",
+      "evidence": {
+        "action": {
+          "action": "DEFERRED_DEGRADED",
+          "work_key": "J143-r1-01",
+          "reason": "OLLAMA_UNREACHABLE"
+        },
+        "health": "CONFIRMED_DEGRADED"
+      }
+    },
+    {
+      "test_id": "ISO-01",
+      "suite_group": "baseline_plan46_r2",
+      "requirement_ref": "ER-QC-02 / Plan 46 R2 \u00a78 ISO-01",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "Adapter returns exit=0 with tool-denial stderr (J151) and unpinned model ID (J152)",
+      "expected_outcome": "Both HELD_AMBIGUOUS (TOOL_DENIAL_DETECTED & UNPINNED_MODEL_RETURNED), 2 calls total, 0 retries",
+      "actual_outcome": "Exit-0 denied-tool stderr and unpinned model both caught -> HELD_AMBIGUOUS, 0 retries",
+      "expected_model_calls": 2,
+      "actual_model_calls": 2,
+      "duration_ms": 45.861,
+      "status": "PASS",
+      "evidence": {
+        "j151": {
+          "action": "HELD_AMBIGUOUS",
+          "work_key": "J151-r1-01",
+          "reason": "TOOL_DENIAL_DETECTED"
+        },
+        "j152": {
+          "action": "HELD_AMBIGUOUS",
+          "work_key": "J152-r1-01",
+          "reason": "UNPINNED_MODEL_RETURNED"
+        }
+      }
+    },
+    {
+      "test_id": "MIG-01",
+      "suite_group": "baseline_plan46_r2",
+      "requirement_ref": "QC1-06 / Plan 46 R2 \u00a78 MIG-01",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "Seed J001-J009 (exact fail/block outcomes) + test replay + timed rollback to legacy watcher",
+      "expected_outcome": "Exact outcomes preserved, 0 replays, rollback completes & exports all claims with measured time",
+      "actual_outcome": "Seeded J001-J009 accurately; 0 replays; rollback completed in 2.908ms with 9 claims exported",
+      "expected_model_calls": 0,
+      "actual_model_calls": 0,
+      "duration_ms": 28.176,
+      "status": "PASS",
+      "evidence": {
+        "status": "ROLLBACK_COMPLETED",
+        "exported_claim_count": 9,
+        "exported_claims": [
+          "J001-r1",
+          "J002-r1",
+          "J003-r1",
+          "J004-r1",
+          "J005-r1",
+          "J006-r1",
+          "J007-r1",
+          "J008-r1",
+          "J009-r1"
+        ],
+        "restored_files": [
+          "gate.py",
+          "analysis_manifest.json"
+        ],
+        "duration_ms": 2.908
+      }
+    },
+    {
+      "test_id": "SUP-01",
+      "suite_group": "supplemental_r2_qc",
+      "requirement_ref": "R2 QC1-01 / \u00a74 Supplemental #1",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "Two valid jobs (J201, J202) arrive simultaneously in Pending",
+      "expected_outcome": "Tick 1 runs J201 (J202 stays VALIDATED); Tick 2 runs J202; 2 calls total",
+      "actual_outcome": "Both simultaneously arriving jobs validated; J201 ran tick 1, J202 ran tick 2, tick 3 idle",
+      "expected_model_calls": 2,
+      "actual_model_calls": 2,
+      "duration_ms": 56.634,
+      "status": "PASS",
+      "evidence": {
+        "t1": "J201-r1-01",
+        "t2": "J202-r1-01"
+      }
+    },
+    {
+      "test_id": "SUP-02",
+      "suite_group": "supplemental_r2_qc",
+      "requirement_ref": "R2 QC1-01 / \u00a74 Supplemental #2",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "Submit J203 & J204 together; restart watcher after J203 completes",
+      "expected_outcome": "J204 resumes from VALIDATED backlog and runs exactly once (2 total calls)",
+      "actual_outcome": "Validated backlog J204 survived restart after J203 and executed exactly once",
+      "expected_model_calls": 2,
+      "actual_model_calls": 2,
+      "duration_ms": 53.462,
+      "status": "PASS",
+      "evidence": {
+        "j203_calls": 1,
+        "j204_calls": 1
+      }
+    },
+    {
+      "test_id": "SUP-03",
+      "suite_group": "supplemental_r2_qc",
+      "requirement_ref": "R2 QC1-01 / \u00a74 Supplemental #3",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "page_size=1: conflicting J205 copies on pages 1 and 3, valid J206 on page 2",
+      "expected_outcome": "0 calls for J205 (first copy never executes), 1 call for J206",
+      "actual_outcome": "Grouped across 3 Drive pages: 0 calls for conflicting J205, 1 call for valid J206",
+      "expected_model_calls": 1,
+      "actual_model_calls": 1,
+      "duration_ms": 32.644,
+      "status": "PASS",
+      "evidence": {
+        "pages": 3,
+        "j205_calls": 0,
+        "j206_calls": 1
+      }
+    },
+    {
+      "test_id": "SUP-04",
+      "suite_group": "supplemental_r2_qc",
+      "requirement_ref": "R2 QC1-01 / \u00a72A",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "J207 completes; later conflicting bytes arrive for J207 rev 1",
+      "expected_outcome": "work_orders retains COMPLETED; work_order_conflicts logs conflict; 0 extra calls (1 total)",
+      "actual_outcome": "Prior COMPLETED outcome preserved in work_orders; subsequent conflict recorded separately",
+      "expected_model_calls": 1,
+      "actual_model_calls": 1,
+      "duration_ms": 36.686,
+      "status": "PASS",
+      "evidence": {
+        "wo_state": "COMPLETED",
+        "conflict_rows": 1
+      }
+    },
+    {
+      "test_id": "SUP-05",
+      "suite_group": "supplemental_r2_qc",
+      "requirement_ref": "R2 QC1-02 / \u00a74 Supplemental #4",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "Simulated crash mid-local-write leaving 25 truncated bytes at destination",
+      "expected_outcome": "Restart detects partial/mismatched SHA -> CONFLICT_HELD, 0 repeat inference (1 total)",
+      "actual_outcome": "Partial crash write detected on restart -> CONFLICT_HELD (LOCAL_PARTIAL_OR_CONFLICT_BYTES); 0 repeat inference",
+      "expected_model_calls": 1,
+      "actual_model_calls": 1,
+      "duration_ms": 31.181,
+      "status": "PASS",
+      "evidence": {
+        "status": "CONFLICT_HELD",
+        "last_error": "LOCAL_PARTIAL_OR_CONFLICT_BYTES"
+      }
+    },
+    {
+      "test_id": "SUP-06",
+      "suite_group": "supplemental_r2_qc",
+      "requirement_ref": "R2 QC1-02 / \u00a74 Supplemental #5",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "Crash immediately after local O_EXCL write succeeded, before SQLite status updated",
+      "expected_outcome": "Restart reconciles exact SHA-256 -> REMOTE_CONFIRMED -> COMPLETED; 1 total call (0 repeat)",
+      "actual_outcome": "Crash after local write before DB confirm reconciled cleanly by SHA-256 -> COMPLETED; 0 repeat",
+      "expected_model_calls": 1,
+      "actual_model_calls": 1,
+      "duration_ms": 34.808,
+      "status": "PASS",
+      "evidence": {
+        "accepted": true,
+        "status": "COORDINATOR_ACCEPTED",
+        "drive_id": "drv_ccb8fda94df7d340",
+        "sha256": "445ab1b4b0bf10985f97f3a135306658d65b019ae5719e15cb8a7157e1a5780d",
+        "remote_created_utc": "2026-12-31T01:00:05.000Z"
+      }
+    },
+    {
+      "test_id": "SUP-07",
+      "suite_group": "supplemental_r2_qc",
+      "requirement_ref": "R2 QC1-02 / \u00a72B",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "Duplicate remote Drive IDs created for J212-r1-01-Result.json",
+      "expected_outcome": "Outbox enters EXCEPTION_HELD, Coordinator rejects CONFLICT_DUPLICATE_DRIVE_IDS, 0 repeat (1 total)",
+      "actual_outcome": "Duplicate remote Drive IDs caught independently -> EXCEPTION_HELD; Coordinator rejected; 0 repeat",
+      "expected_model_calls": 1,
+      "actual_model_calls": 1,
+      "duration_ms": 35.626,
+      "status": "PASS",
+      "evidence": {
+        "status": "EXCEPTION_HELD",
+        "last_error": "DUPLICATE_REMOTE_FILES:2"
+      }
+    },
+    {
+      "test_id": "SUP-08",
+      "suite_group": "supplemental_r2_qc",
+      "requirement_ref": "R2 QC1-03 / \u00a74 Supplemental #6",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "Crash after LocalIdleProof local write, before marking idle_covered=1 in SQLite",
+      "expected_outcome": "Restart reconciles same proof_id once (1 proof total); next idle tick 0 writes, 0 calls",
+      "actual_outcome": "Recovered exact same LocalIdleProof once after mid-publish crash; next idle tick 0 writes/0 calls",
+      "expected_model_calls": 1,
+      "actual_model_calls": 1,
+      "duration_ms": 36.683,
+      "status": "PASS",
+      "evidence": {
+        "proof_count": 1,
+        "next_idle_writes": 0
+      }
+    },
+    {
+      "test_id": "SUP-09",
+      "suite_group": "supplemental_r2_qc",
+      "requirement_ref": "R2 QC2-A / \u00a74 Supplemental #7",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "Attempt J220, lose BOTH queue.db and events.jsonl, restore from stale backup with absent Drive result",
+      "expected_outcome": "Halts DB_AND_JOURNAL_MISSING; restore holds J220 as HELD_AMBIGUOUS; 0 replay (1 total call)",
+      "actual_outcome": "Simultaneous DB+journal loss halted; restore held uncertain J220 as HELD_AMBIGUOUS; 0 replay",
+      "expected_model_calls": 1,
+      "actual_model_calls": 1,
+      "duration_ms": 41.298,
+      "status": "PASS",
+      "evidence": {
+        "halt": "DB_AND_JOURNAL_MISSING",
+        "restore": {
+          "status": "RESTORED_WITH_UNCERTAIN_HELD",
+          "backup_used": "queue-20261231T010000000Z-before_j220.sqlite",
+          "backup_sha256": "8613052865446b7cf646db391477760f1cdc8cf0e07e78b12f638ccc83a02042",
+          "journal_missing": true,
+          "reconciled_from_journal": 0,
+          "reconciled_from_drive": 0,
+          "held_uncertain": 1
+        },
+        "j220": {
+          "state": "HELD_AMBIGUOUS",
+          "reason_code": "UNCERTAIN_HISTORY_JOURNAL_LOST"
+        }
+      }
+    },
+    {
+      "test_id": "SUP-10",
+      "suite_group": "supplemental_r2_qc",
+      "requirement_ref": "R2 QC2-B / \u00a74 Supplemental #8",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "Exact deadline equality (now == deadline_utc) tested at Gate 1, Gate 2, and Gate 4",
+      "expected_outcome": "Fail-closed EXPIRED/LATE at all three boundaries (2 model calls for Gate 2 & 4)",
+      "actual_outcome": "Exact deadline equality failed closed at Gate 1 (EXPIRED), Gate 2 (LateAudit), and Gate 4 (Rejected)",
+      "expected_model_calls": 2,
+      "actual_model_calls": 2,
+      "duration_ms": 57.113,
+      "status": "PASS",
+      "evidence": {
+        "gate4": {
+          "accepted": false,
+          "status": "REJECTED_LATE_REMOTE_DELIVERY",
+          "drive_id": "drv_3bb5c85e5ef40251",
+          "remote_created_utc": "2026-12-31T02:01:00.000Z",
+          "deadline_utc": "2026-12-31T02:01:00Z"
+        }
+      }
+    },
+    {
+      "test_id": "SUP-11",
+      "suite_group": "supplemental_r2_qc",
+      "requirement_ref": "R2 QC2-B / \u00a74 Supplemental #9",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "Local write finishes 55s before deadline; Drive sync delayed 120s past deadline",
+      "expected_outcome": "Coordinator rejects REJECTED_LATE_REMOTE_DELIVERY; Mac emits LateAudit; 1 total call (0 replay)",
+      "actual_outcome": "Timely local write with delayed remote sync rejected by Coordinator Gate 4 & audited late; 0 replay",
+      "expected_model_calls": 1,
+      "actual_model_calls": 1,
+      "duration_ms": 43.677,
+      "status": "PASS",
+      "evidence": {
+        "gate4": {
+          "accepted": false,
+          "status": "REJECTED_LATE_REMOTE_DELIVERY",
+          "drive_id": "drv_e07663e282f9319c",
+          "remote_created_utc": "2026-12-31T02:01:10.000Z",
+          "deadline_utc": "2026-12-31T02:00:00Z"
+        },
+        "late_reason": "DEADLINE_EXCEEDED_REMOTE_DELIVERY"
+      }
+    },
+    {
+      "test_id": "SUP-12",
+      "suite_group": "supplemental_r2_qc",
+      "requirement_ref": "R2 QC2-B / \u00a72D",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "Clock jump during exec + crash before confirm + restart after expiration with matching local bytes",
+      "expected_outcome": "clock_anomaly=True; restart downgrades to LateAudit; Coordinator does not accept; 0 replay (1 total)",
+      "actual_outcome": "Clock jump flagged; restart after expiry with matching local bytes downgraded to LateAudit; 0 replay",
+      "expected_model_calls": 1,
+      "actual_model_calls": 1,
+      "duration_ms": 34.725,
+      "status": "PASS",
+      "evidence": {
+        "clock_anomaly": true
+      }
+    },
+    {
+      "test_id": "SUP-13",
+      "suite_group": "supplemental_r2_qc",
+      "requirement_ref": "R2 QC2-C / \u00a74 Supplemental #10",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "Worker emits ACK then crashes; 6 minutes elapse without Result",
+      "expected_outcome": "Coordinator classifies ACK_WITHOUT_COMPLETION, 0 model calls",
+      "actual_outcome": "Coordinator detected ACK_WITHOUT_COMPLETION after 360s with 0 model calls",
+      "expected_model_calls": 0,
+      "actual_model_calls": 0,
+      "duration_ms": 14.818,
+      "status": "PASS",
+      "evidence": {
+        "classification": "ACK_WITHOUT_COMPLETION",
+        "observed_utc": "2026-12-31T01:06:00.000Z",
+        "pages_fetched": {
+          "pending": 1,
+          "outputs": 1,
+          "status": 1
+        },
+        "snapshot_age_sec": null,
+        "snapshot_stale": false,
+        "uncompleted_pending": [
+          {
+            "work_key": "J230-r1-01",
+            "filename": "J230-r1-01-Dispatch.json",
+            "pending_age_sec": 360.0,
+            "has_ack": true
+          }
+        ],
+        "overdue_pending": [
+          {
+            "work_key": "J230-r1-01",
+            "filename": "J230-r1-01-Dispatch.json",
+            "pending_age_sec": 360.0,
+            "has_ack": true
+          }
+        ],
+        "ack_without_completion": [
+          {
+            "work_key": "J230-r1-01",
+            "ack_age_sec": 360.0
+          }
+        ],
+        "findings": [
+          "ACK_WITHOUT_COMPLETION"
+        ]
+      }
+    },
+    {
+      "test_id": "SUP-14",
+      "suite_group": "supplemental_r2_qc",
+      "requirement_ref": "R2 QC2-C / \u00a74 Supplemental #11",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "4 valid jobs queued; 330s elapsed (>5m) while Mac steadily processes 1/tick with fresh snapshot",
+      "expected_outcome": "Coordinator classifies HEALTHY_BACKLOG (not outage); 2 calls executed so far",
+      "actual_outcome": "Coordinator distinguished HEALTHY_BACKLOG (>5m queue age, fresh healthy snapshot) from outage",
+      "expected_model_calls": 2,
+      "actual_model_calls": 2,
+      "duration_ms": 42.706,
+      "status": "PASS",
+      "evidence": {
+        "classification": "HEALTHY_BACKLOG",
+        "observed_utc": "2026-12-31T01:05:40.000Z",
+        "pages_fetched": {
+          "pending": 2,
+          "outputs": 2,
+          "status": 1
+        },
+        "snapshot_age_sec": 150.0,
+        "snapshot_stale": false,
+        "uncompleted_pending": [
+          {
+            "work_key": "J233-r1-01",
+            "filename": "J233-r1-01-Dispatch.json",
+            "pending_age_sec": 340.0,
+            "has_ack": false
+          },
+          {
+            "work_key": "J234-r1-01",
+            "filename": "J234-r1-01-Dispatch.json",
+            "pending_age_sec": 340.0,
+            "has_ack": false
+          }
+        ],
+        "overdue_pending": [
+          {
+            "work_key": "J233-r1-01",
+            "filename": "J233-r1-01-Dispatch.json",
+            "pending_age_sec": 340.0,
+            "has_ack": false
+          },
+          {
+            "work_key": "J234-r1-01",
+            "filename": "J234-r1-01-Dispatch.json",
+            "pending_age_sec": 340.0,
+            "has_ack": false
+          }
+        ],
+        "ack_without_completion": [],
+        "findings": []
+      }
+    },
+    {
+      "test_id": "SUP-15",
+      "suite_group": "supplemental_r2_qc",
+      "requirement_ref": "R2 QC2-C / \u00a74 Supplemental #12",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "Mac writes initial snapshot then stops ticking for 600s (>300s TTL) with pending work",
+      "expected_outcome": "Coordinator detects STALE_HEALTH_SNAPSHOT, 0 model calls",
+      "actual_outcome": "Stale snapshot (600.0s > 300s TTL) classified STALE_HEALTH_SNAPSHOT",
+      "expected_model_calls": 0,
+      "actual_model_calls": 0,
+      "duration_ms": 13.878,
+      "status": "PASS",
+      "evidence": {
+        "classification": "STALE_HEALTH_SNAPSHOT",
+        "observed_utc": "2026-12-31T01:10:00.000Z",
+        "pages_fetched": {
+          "pending": 1,
+          "outputs": 1,
+          "status": 1
+        },
+        "snapshot_age_sec": 600.0,
+        "snapshot_stale": true,
+        "uncompleted_pending": [
+          {
+            "work_key": "J239-r1-01",
+            "filename": "J239-r1-01-Dispatch.json",
+            "pending_age_sec": 600.0,
+            "has_ack": false
+          }
+        ],
+        "overdue_pending": [
+          {
+            "work_key": "J239-r1-01",
+            "filename": "J239-r1-01-Dispatch.json",
+            "pending_age_sec": 600.0,
+            "has_ack": false
+          }
+        ],
+        "ack_without_completion": [],
+        "findings": [
+          "STALE_HEALTH_SNAPSHOT"
+        ]
+      }
+    },
+    {
+      "test_id": "SUP-16",
+      "suite_group": "supplemental_r2_qc",
+      "requirement_ref": "R2 QC2-C / \u00a72E",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "Pending file > 5m with no snapshot -> HealthPing response",
+      "expected_outcome": "Classifies OVERDUE_OR_UNKNOWN (not confirmed outage); HealthPing updates snapshot with 0 calls",
+      "actual_outcome": "Overdue uncorroborated pending classified OVERDUE_OR_UNKNOWN; HealthPing refreshed with 0 calls",
+      "expected_model_calls": 0,
+      "actual_model_calls": 0,
+      "duration_ms": 13.95,
+      "status": "PASS",
+      "evidence": {
+        "h1": "OVERDUE_OR_UNKNOWN",
+        "ping_id": "ping-99"
+      }
+    },
+    {
+      "test_id": "SUP-17",
+      "suite_group": "supplemental_r2_qc",
+      "requirement_ref": "R2 QC1-04 / \u00a74 Supplemental #13",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "Simulated Qwen adapter attempts to claim is_gemini_review=True / gemini_engineering_reviewer",
+      "expected_outcome": "Blocked INVALID_REVIEWER_IDENTITY -> HELD_AMBIGUOUS; reply not published (1 call, 0 retry)",
+      "actual_outcome": "Spoofed is_gemini_review=True blocked as HELD_AMBIGUOUS (INVALID_REVIEWER_IDENTITY); never published",
+      "expected_model_calls": 1,
+      "actual_model_calls": 1,
+      "duration_ms": 24.766,
+      "status": "PASS",
+      "evidence": {
+        "action": "REVIEW_HELD_AMBIGUOUS",
+        "thread_id": "20261231-0300-01",
+        "round": 1,
+        "reason": "INVALID_REVIEWER_IDENTITY"
+      }
+    },
+    {
+      "test_id": "SUP-18",
+      "suite_group": "supplemental_r2_qc",
+      "requirement_ref": "R2 QC1-04 / \u00a74 Supplemental #14",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "Thread A receives message after AGREED; Thread B attempts 3rd reviewer round (r2 REBUT)",
+      "expected_outcome": "Both rejected with 0 extra calls (3 total valid calls across both threads)",
+      "actual_outcome": "Post-terminal wake-up blocked (THREAD_ALREADY_TERMINAL) and 3rd reviewer round blocked (ROUND_CAP_EXCEEDED)",
+      "expected_model_calls": 3,
+      "actual_model_calls": 3,
+      "duration_ms": 104.524,
+      "status": "PASS",
+      "evidence": {
+        "post_term": "THREAD_ALREADY_TERMINAL",
+        "third_round": "ROUND_CAP_EXCEEDED"
+      }
+    },
+    {
+      "test_id": "SUP-19",
+      "suite_group": "supplemental_r2_qc",
+      "requirement_ref": "R2 QC1-05 / \u00a72G",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "Disposable synthetic Ed25519 keypair: RFC 8032 vector, valid, tampered, wrong-key, missing",
+      "expected_outcome": "Positive passes; tampered, wrong-key, missing all rejected; 0 model calls",
+      "actual_outcome": "RFC 8032 self-test + valid/tamper/wrong-key/missing Ed25519 checks all verified",
+      "expected_model_calls": 0,
+      "actual_model_calls": 0,
+      "duration_ms": 20.738,
+      "status": "PASS",
+      "evidence": {
+        "tamper": "SIGNATURE_INVALID",
+        "wrong_key": "SIGNATURE_INVALID",
+        "missing": "MISSING_SIGNATURE"
+      }
+    },
+    {
+      "test_id": "SUP-20",
+      "suite_group": "supplemental_r2_qc",
+      "requirement_ref": "R2 QC1-06 / \u00a74 Supplemental #15",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "Attempt rollback with CLAIMED, HELD_AMBIGUOUS, LOCAL_WRITTEN (unconfirmed remote), and missing DB",
+      "expected_outcome": "All 4 rollback attempts blocked without activating legacy watcher (1 model call in subcase C)",
+      "actual_outcome": "Rollback blocked cleanly for in-flight, ambiguous, partially published, and broken-DB states",
+      "expected_model_calls": 1,
+      "actual_model_calls": 1,
+      "duration_ms": 58.6,
+      "status": "PASS",
+      "evidence": {
+        "inflight": "ROLLBACK_BLOCKED_UNRESOLVED_WORK",
+        "ambig": "ROLLBACK_BLOCKED_UNRESOLVED_WORK",
+        "partial_pub": "ROLLBACK_BLOCKED_UNRESOLVED_WORK",
+        "broken_db": "ROLLBACK_BLOCKED_RECONCILIATION_FAILED"
+      }
+    },
+    {
+      "test_id": "SUP-21",
+      "suite_group": "supplemental_r2_qc",
+      "requirement_ref": "R2 QC Rollout Note / \u00a73",
+      "provenance": "plan46_r2_offline_prototype",
+      "setup_and_inputs": "Standardized QTEST01 vs rejected QTEST-01 + independent PurchaseGuard deterministic evaluation/reconcile",
+      "expected_outcome": "QTEST01 executes & passes Gate 4; QTEST-01 rejected; deterministic guard works independently",
+      "actual_outcome": "QTEST01 accepted & completed; hyphenated QTEST-01 rejected; PurchaseGuard deterministic controls verified independently",
+      "expected_model_calls": 1,
+      "actual_model_calls": 1,
+      "duration_ms": 31.561,
+      "status": "PASS",
+      "evidence": {
+        "qtest01": "ACCEPTED",
+        "qtest_hyphen": "REJECTED"
+      }
+    }
+  ]
+}

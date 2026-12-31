@@ -1,0 +1,15 @@
+Plan 46 R2 Offline Prototype — Dependency Inventory
+===================================================
+Runtime verified on: macOS (Apple Silicon)
+Python version: 3.9.6
+SQLite library version: 3.51.0 (bundled with Python stdlib sqlite3)
+
+Third-party Python packages required: NONE (0 external packages)
+Network access required: NONE
+Live Ollama required: NONE
+Cloud API / CLI calls required: NONE
+
+Standard library modules used:
+- argparse, base64, collections, dataclasses, datetime, decimal, fcntl, hashlib,
+  http.client (legacy worker import only, never invoked), importlib.util, json,
+  os, pathlib, re, secrets, shutil, sqlite3, sys, tempfile, threading, time, typing
