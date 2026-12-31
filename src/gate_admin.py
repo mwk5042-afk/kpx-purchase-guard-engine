@@ -9,6 +9,7 @@ Implements Sections 2C and 2H:
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 import json
+import re
 import shutil
 import sqlite3
 import time
@@ -36,6 +37,20 @@ HISTORICAL_SUPERSEDED_KEYS = [
 ]
 
 
+DISPATCH_KEY_RE = re.compile(r"^\d{8}-\d{4}-\d{2}$")
+
+
+def historical_dispatch_filename(wk: str, job_id: str, rev: int) -> str:
+    """Derive exact Agent-Exchange dispatch filename from a historical work key without fragile slicing."""
+    prefix = f"{job_id}-r{rev}-"
+    if not wk.startswith(prefix):
+        raise ValueError(f"Historical work key {wk!r} does not start with expected prefix {prefix!r}")
+    dispatch_key = wk[len(prefix):]
+    if DISPATCH_KEY_RE.fullmatch(dispatch_key) is None:
+        raise ValueError(f"Invalid historical dispatch key {dispatch_key!r} extracted from {wk!r}")
+    return f"Chat-to-Gemini-{dispatch_key}.md"
+
+
 def seed_historical_records(ledger: LedgerDB) -> int:
     """Seed J001-J009 with exact historical outcomes (no blanket COMPLETED masking failures/blocks)."""
     conn = ledger.connect()
@@ -43,6 +58,7 @@ def seed_historical_records(ledger: LedgerDB) -> int:
     try:
         conn.execute("BEGIN IMMEDIATE")
         for wk, job_id, rev, cat, state, rc in HISTORICAL_SEED_RECORDS:
+            dispatch_filename = historical_dispatch_filename(wk, job_id, rev)
             cur = conn.execute(
                 """
                 INSERT OR IGNORE INTO work_orders(
@@ -51,7 +67,7 @@ def seed_historical_records(ledger: LedgerDB) -> int:
                   is_historical, idle_covered
                 ) VALUES (?, ?, ?, ?, 'legacy_seeded', ?, ?, '2026-12-30T23:59:59Z', ?, ?, ?, 1, 1)
                 """,
-                (wk, job_id, rev, cat, f"Chat-to-Gemini-{wk[-15:]}.md", f"hist-sha-{job_id.lower()}", state, rc, ledger.clock.now_iso()),
+                (wk, job_id, rev, cat, dispatch_filename, f"hist-sha-{job_id.lower()}", state, rc, ledger.clock.now_iso()),
             )
             inserted += cur.rowcount
         # Record superseded dispatches separately in meta_state & conflicts without colliding on (job_id, 1)

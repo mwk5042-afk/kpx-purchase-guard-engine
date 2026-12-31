@@ -629,12 +629,26 @@ def run_baseline_new_27() -> Tuple[List[dict], dict]:
         clock, drive, model, w, _ = _make_env(td, require_historical_seed=True)
         seed_historical_records(w.ledger)
         conn = w.ledger.connect()
-        hist = {r["job_id"]: r["state"] for r in conn.execute("SELECT job_id, state FROM work_orders WHERE is_historical=1").fetchall()}
+        hist_rows = conn.execute("SELECT job_id, state, dispatch_filename FROM work_orders WHERE is_historical=1").fetchall()
         conn.close()
+        hist = {r["job_id"]: r["state"] for r in hist_rows}
+        hist_files = {r["job_id"]: r["dispatch_filename"] for r in hist_rows}
         assert hist["J004"] == "HISTORICAL_FAILED_QC"
         assert hist["J006"] == "HISTORICAL_FAILED_LOGIC_QC"
         assert hist["J007"] == "HISTORICAL_BLOCKED_DISCREPANCY"
         assert hist["J009"] == "HISTORICAL_COMPLETED"
+        expected_hist_files = {
+            "J001": "Chat-to-Gemini-20261229-1823-29.md",
+            "J002": "Chat-to-Gemini-20261229-1841-31.md",
+            "J003": "Chat-to-Gemini-20261229-2106-31.md",
+            "J004": "Chat-to-Gemini-20261229-2109-33.md",
+            "J005": "Chat-to-Gemini-20261230-1701-39.md",
+            "J006": "Chat-to-Gemini-20261230-1701-40.md",
+            "J007": "Chat-to-Gemini-20261230-1728-42.md",
+            "J008": "Chat-to-Gemini-20261230-1749-44.md",
+            "J009": "Chat-to-Gemini-20261230-1834-46.md",
+        }
+        assert hist_files == expected_hist_files, f"Historical filename mismatch: {hist_files}"
         # Attempt to replay J007 under new watcher -> 0 model calls
         drive.remote_upload("pending", "J007-r1-replay-Dispatch.json", make_work_order_envelope("J007-r1-20261230-1728-42", "J007", 1))
         w.tick("t_replay")
