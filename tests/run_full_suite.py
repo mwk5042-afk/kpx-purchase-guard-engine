@@ -1166,11 +1166,103 @@ def run_supplemental_21() -> List[dict]:
     return results
 
 
+def validate_report(report: dict, expected_total: int = 70) -> List[str]:
+    """Fail-closed validation of a test results report. Returns list of error strings."""
+    errors: List[str] = []
+    if report.get("schema") != "plan46_r2_test_results_v1":
+        errors.append(f"Unexpected schema: {report.get('schema')!r}")
+    tests = report.get("tests")
+    if not isinstance(tests, list):
+        return errors + ["Missing or non-list 'tests' field"]
+
+    seen_ids = set()
+    recomp = {"total": len(tests), "passed": 0, "failed": 0, "blocked": 0, "not_run": 0}
+    recomp_exp_calls = 0
+    recomp_act_calls = 0
+    for idx, row in enumerate(tests):
+        tid = row.get("test_id")
+        if not tid or not isinstance(tid, str):
+            errors.append(f"Row {idx} missing valid test_id")
+        elif tid in seen_ids:
+            errors.append(f"Duplicate test_id: {tid}")
+        else:
+            seen_ids.add(tid)
+
+        st = row.get("status")
+        outcome = str(row.get("actual_outcome", ""))
+        if st == "PASS":
+            recomp["passed"] += 1
+            if outcome.startswith("FAILED:") or "FAILED:" in outcome:
+                errors.append(f"Contradictory row {tid}: status=PASS with failure outcome {outcome!r}")
+        elif st == "FAIL":
+            recomp["failed"] += 1
+        elif st == "BLOCKED":
+            recomp["blocked"] += 1
+        elif st == "NOT RUN":
+            recomp["not_run"] += 1
+        else:
+            errors.append(f"Row {tid} invalid status: {st!r}")
+
+        exp_c = row.get("expected_model_calls")
+        act_c = row.get("actual_model_calls")
+        if isinstance(exp_c, int):
+            recomp_exp_calls += exp_c
+        if isinstance(act_c, int) and act_c >= 0:
+            recomp_act_calls += act_c
+        elif st == "PASS":
+            errors.append(f"Row {tid} passed with invalid actual_model_calls={act_c!r}")
+
+    if recomp["total"] != expected_total:
+        errors.append(f"Expected {expected_total} tests, got {recomp['total']}")
+    if recomp["failed"] != 0 or recomp["blocked"] != 0 or recomp["not_run"] != 0 or recomp["passed"] != expected_total:
+        errors.append(
+            f"Suite did not pass cleanly: {recomp['passed']}/{recomp['total']} PASS, "
+            f"{recomp['failed']} FAIL, {recomp['blocked']} BLOCKED, {recomp['not_run']} NOT RUN"
+        )
+
+    summary = report.get("summary", {})
+    ov = summary.get("overall", {})
+    for k, v in recomp.items():
+        if ov.get(k) != v:
+            errors.append(f"Summary mismatch for overall.{k}: reported={ov.get(k)!r} recomputed={v!r}")
+
+    if recomp_act_calls != recomp_exp_calls:
+        errors.append(f"Model call count mismatch: actual={recomp_act_calls} expected={recomp_exp_calls}")
+    if summary.get("total_actual_fake_model_calls") != recomp_act_calls:
+        errors.append(
+            f"Summary mismatch for total_actual_fake_model_calls: "
+            f"reported={summary.get('total_actual_fake_model_calls')!r} recomputed={recomp_act_calls!r}"
+        )
+    if summary.get("cloud_inference_calls") != 0 or summary.get("live_ollama_calls") != 0:
+        errors.append(
+            f"Unexpected live/cloud inference counts: cloud={summary.get('cloud_inference_calls')!r}, "
+            f"live_ollama={summary.get('live_ollama_calls')!r}"
+        )
+    return errors
+
+
 def main():
     parser = argparse.ArgumentParser(description="Plan 46 R2 Stage 2 Automated Test Harness")
-    parser.add_argument("--out", type=Path, required=True, help="Output JSON path")
+    parser.add_argument("--out", type=Path, help="Output JSON path (required unless --validate-only is set)")
     parser.add_argument("--pass-label", default="pass", help="Pass label (first_pass or final_pass)")
+    parser.add_argument("--validate-only", type=Path, help="Validate an existing JSON report and exit non-zero on any failure")
     args = parser.parse_args()
+
+    if args.validate_only is not None:
+        raw = args.validate_only.read_text(encoding="utf-8")
+        report = strict_json_loads(raw)
+        errs = validate_report(report)
+        if errs:
+            print(f"[validate-only] FAIL ({args.validate_only}):")
+            for e in errs:
+                print(f"  - {e}")
+            sys.exit(1)
+        ov = report["summary"]["overall"]
+        print(f"[validate-only] PASS ({args.validate_only}): {ov['passed']}/{ov['total']} PASS, 0 FAIL")
+        return
+
+    if args.out is None:
+        parser.error("--out is required unless --validate-only is provided")
 
     t_start = time.perf_counter()
     reg_results = run_reg_01_to_22()
@@ -1225,6 +1317,13 @@ def main():
     for r in all_tests:
         if r["status"] != "PASS":
             print(f"  FAIL {r['test_id']}: {r['actual_outcome']}")
+
+    errs = validate_report(report)
+    if errs:
+        print("CI FAIL-CLOSED VALIDATION FAILED:")
+        for e in errs:
+            print(f"  - {e}")
+        sys.exit(1)
 
 
 if __name__ == "__main__":

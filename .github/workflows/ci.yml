@@ -22,6 +22,19 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Run 70-test regression and fault-injection suite
+      - name: Negative self-test (verify fail-closed gate rejects saved 66/70 failure report)
+        run: |
+          if python3 tests/run_full_suite.py --validate-only evidence/first_pass_results.json; then
+            echo "ERROR: fail-closed validator exited 0 on a failed 66/70 report"
+            exit 1
+          else
+            echo "OK: fail-closed validator rejected saved 66/70 failure report with non-zero exit code"
+          fi
+
+      - name: Run 70-test regression and fault-injection suite (fail-closed)
         run: |
           python3 tests/run_full_suite.py --pass-label ci-${{ matrix.os }} --out /tmp/ci_results.json
+
+      - name: Re-validate generated JSON report independently
+        run: |
+          python3 tests/run_full_suite.py --validate-only /tmp/ci_results.json

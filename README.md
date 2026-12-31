@@ -59,8 +59,12 @@ During live synthetic commissioning on a 4-vendor landed-cost RFQ (`D=$1,526 / 7
 | :--- | :--- | :--- |
 | **Automated Test Suite** | **70 / 70 PASS (100%)** | `49` baseline (`22` legacy regression + `27` durable queue/fault tests) + `21` supplemental QC tests |
 | **First-Pass Transparency** | **66 / 70 → 3 defects fixed** | Unmodified first-pass failures preserved in `evidence/first_pass_results.json` |
-| **Cloud / Live Inference Spend** | **$0.00 (0 cloud / 0 live Ollama calls)** | Hard-blocked cloud fallback (`cloud_inference_enabled = False`); `0` idle calls |
+| **Simulated Inference Controls** | **50 / 50 expected fake calls (`0` cloud / `0` live Ollama)** | Hard-blocked cloud fallback (`cloud_inference_enabled = False`); `0` idle calls in simulated harness |
 | **Measured Offline Rollback** | **2.908 ms** | Verified backup SHA-256 + legacy claim export + restore |
+
+### Scope Disclosure & Archive Provenance
+- **Offline Prototype Scope:** The automated 70-test CI suite runs against a simulated Drive (`src/sim_drive.py`) and deterministic fake model adapter (`src/fake_model.py`). It verifies orchestration logic, SQLite WAL crash recovery, Ed25519 signing, and deterministic `PurchaseGuard` math—it does not establish production host confidentiality or live LLM accuracy (live model testing requires independent runtime instrumentation).
+- **Archive Manifest Mapping (`SHA256SUMS.txt`):** `SHA256SUMS.txt` preserves the original 18-file offline commissioning archive hashes. For GitHub publishing, the original archive `README.md` was preserved verbatim as `PROTOTYPE-NOTES.md`, and `tests/run_full_suite.py` was hardened post-archive with fail-closed non-zero exit validation (`--validate-only` + negative CI self-test against `evidence/first_pass_results.json`). All other 16 source, fixture, legacy, and evidence files remain byte-identical to `SHA256SUMS.txt`.
 
 ---
 
